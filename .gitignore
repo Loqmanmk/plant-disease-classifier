@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+.pytest_cache/
+.env
+data/
+models/
+outputs/
+*.keras
+*.tflite
+.DS_Store
