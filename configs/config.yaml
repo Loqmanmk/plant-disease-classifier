@@ -1,0 +1,15 @@
+seed: 42
+data:
+  raw_dir: data/raw
+  img_size: 260
+  batch_size: 32
+  split:
+    train: 0.70
+    val: 0.15
+    test: 0.15
+training:
+  head_epochs: 10
+  head_lr: 1.0e-3
+  finetune_epochs: 15
+  finetune_lr: 1.0e-5
+  unfreeze_layers: 40
