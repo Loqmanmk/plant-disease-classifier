@@ -54,6 +54,7 @@ per-class report, normalized confusion matrix and Grad-CAM examples.
 
 ![Confusion matrix](docs/results/confusion_matrix.png)
 ![Grad-CAM](docs/results/gradcam_grid.png)
+![Grad-CAM errors](docs/results/gradcam_errors.png)
 
 ### Limitations
 
