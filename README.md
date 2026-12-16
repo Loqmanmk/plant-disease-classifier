@@ -62,3 +62,14 @@ per-class report, normalized confusion matrix and Grad-CAM examples.
   split can overestimate real-world accuracy.
 - Images were taken on uniform lab backgrounds; performance on field photos
   is expected to be lower.
+
+## Deployment
+
+```bash
+python -m plantdisease.export    # Keras -> TFLite (quantized) + parity check
+python -m plantdisease.app       # Gradio demo on http://127.0.0.1:7860
+```
+
+The exported `models/plant_disease.tflite` is an inference-only model
+(no augmentation layers) with dynamic-range quantization. `export` checks that
+its predictions agree with the Keras model on test images before you ship it.

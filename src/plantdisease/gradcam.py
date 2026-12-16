@@ -18,6 +18,7 @@ import tensorflow as tf
 from tensorflow import keras
 
 from plantdisease.config import load_config
+from plantdisease.model import split_base_head
 from plantdisease.pipeline import load_image
 
 LAST_CONV_LAYER = "top_activation"
@@ -26,9 +27,8 @@ N_COLUMNS = 5
 
 def split_model(model: keras.Model) -> tuple[keras.Model, list[keras.layers.Layer]]:
     """Split the classifier into (base up to last conv activation, head layers)."""
-    base = next(layer for layer in model.layers if isinstance(layer, keras.Model))
+    base, head = split_base_head(model)
     conv_model = keras.Model(base.inputs, base.get_layer(LAST_CONV_LAYER).output)
-    head = model.layers[model.layers.index(base) + 1 :]
     return conv_model, head
 
 
