@@ -18,3 +18,15 @@ pytest -q
 - `configs/`: configuration files
 - `tests/`: unit tests
 - `notebooks/`: exploration
+
+## Data
+
+1. Download PlantVillage (Kaggle, `emmarex/plantdisease`, 15 classes).
+2. Extract the class folders into `data/raw/`.
+3. Generate the stratified 70/15/15 split:
+
+```bash
+python -m plantdisease.prepare_data
+```
+
+The split is saved to `data/splits.csv` (seed fixed in `configs/config.yaml`).
