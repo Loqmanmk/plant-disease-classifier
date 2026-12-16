@@ -1,12 +1,29 @@
 seed: 42
 data:
   raw_dir: data/raw
+  splits_csv: data/splits.csv
   img_size: 260
   batch_size: 32
   split:
     train: 0.70
     val: 0.15
     test: 0.15
+  classes:
+    Tomato_Bacterial_spot: Tomato_Bacterial_spot
+    Tomato_Early_blight: Tomato_Early_blight
+    Tomato_Late_blight: Tomato_Late_blight
+    Tomato_Leaf_Mold: Tomato_Leaf_Mold
+    Tomato_Septoria_leaf_spot: Tomato_Septoria_leaf_spot
+    Tomato_Spider_mites: Tomato_Spider_mites_Two_spotted_spider_mite
+    Tomato_Target_Spot: Tomato__Target_Spot
+    Tomato_Mosaic_virus: Tomato__Tomato_mosaic_virus
+    Tomato_YellowLeaf_Curl: Tomato__Tomato_YellowLeaf__Curl_Virus
+    Tomato_healthy: Tomato_healthy
+    Potato_Early_blight: Potato___Early_blight
+    Potato_Late_blight: Potato___Late_blight
+    Potato_healthy: Potato___healthy
+    Pepper_Bacterial_spot: Pepper__bell___Bacterial_spot
+    Pepper_healthy: Pepper__bell___healthy
 training:
   head_epochs: 10
   head_lr: 1.0e-3
