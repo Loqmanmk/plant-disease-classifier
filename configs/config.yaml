@@ -30,3 +30,15 @@ training:
   finetune_epochs: 15
   finetune_lr: 1.0e-5
   unfreeze_layers: 40
+model:
+  dropout: 0.3
+  rotation: 0.1
+  zoom: 0.1
+  contrast: 0.1
+callbacks:
+  early_stopping_patience: 4
+  lr_patience: 2
+  lr_factor: 0.3
+artifacts:
+  models_dir: models
+  outputs_dir: outputs

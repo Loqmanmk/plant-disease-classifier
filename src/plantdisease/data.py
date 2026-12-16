@@ -1,6 +1,7 @@
 """Dataset indexing and stratified splitting (no TensorFlow dependency)."""
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 from sklearn.model_selection import train_test_split
 
@@ -56,3 +57,14 @@ def stratified_split(df: pd.DataFrame, split: dict[str, float], seed: int) -> pd
         ]
     )
     return out.sort_index()
+
+
+def class_weights(labels: np.ndarray, num_classes: int) -> dict[int, float]:
+    """Inverse-frequency class weights: total / (num_classes * class_count).
+
+    A class absent from `labels` is treated as having one sample, which avoids
+    a division by zero.
+    """
+    counts = np.bincount(labels, minlength=num_classes)
+    weights = len(labels) / (num_classes * np.maximum(counts, 1))
+    return {i: float(w) for i, w in enumerate(weights)}

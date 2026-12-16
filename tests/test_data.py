@@ -42,3 +42,24 @@ def test_split_is_reproducible(fake_dataset):
     a = stratified_split(df, SPLIT, seed=42)
     b = stratified_split(df, SPLIT, seed=42)
     assert a["split"].tolist() == b["split"].tolist()
+
+
+def test_class_weights_favor_rare_classes():
+    import numpy as np
+
+    from plantdisease.data import class_weights
+
+    labels = np.array([0] * 90 + [1] * 10)
+    weights = class_weights(labels, num_classes=2)
+    assert weights[1] > weights[0]
+    assert abs(weights[0] - 100 / (2 * 90)) < 1e-9
+    assert abs(weights[1] - 5.0) < 1e-9
+
+
+def test_class_weights_handle_absent_class():
+    import numpy as np
+
+    from plantdisease.data import class_weights
+
+    weights = class_weights(np.array([0, 0, 1, 1]), num_classes=3)
+    assert len(weights) == 3
