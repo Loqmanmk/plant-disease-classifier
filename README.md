@@ -17,7 +17,7 @@ pytest -q
 - `src/plantdisease/`: source code
 - `configs/`: configuration files
 - `tests/`: unit tests
-- `notebooks/`: exploration
+- `notebooks/`: Colab notebooks (field evaluation)
 
 ## Data
 
@@ -62,6 +62,20 @@ per-class report, normalized confusion matrix and Grad-CAM examples.
   split can overestimate real-world accuracy.
 - Images were taken on uniform lab backgrounds; performance on field photos
   is expected to be lower.
+
+### Field photos (PlantDoc)
+
+PlantVillage accuracy does not tell how the model does in the field. The
+`field_eval` module tests it on [PlantDoc](https://github.com/pratikkayal/PlantDoc-Dataset)
+(real photos, CC BY 4.0; 13 of the 15 classes, 1,092 unique images):
+
+```bash
+git clone --depth 1 https://github.com/pratikkayal/PlantDoc-Dataset data/plantdoc
+python -m plantdisease.field_eval --out docs/results/field          # add --tta for test-time augmentation
+```
+
+Or run `notebooks/field_eval_colab.ipynb` in Colab. Class mapping, failure
+analysis and ranked improvements (in French): [`docs/field_evaluation.md`](docs/field_evaluation.md).
 
 ## Deployment
 

@@ -10,3 +10,4 @@ outputs/
 *.keras
 *.tflite
 .DS_Store
+*.egg-info/

@@ -42,3 +42,25 @@ callbacks:
 artifacts:
   models_dir: models
   outputs_dir: outputs
+field_eval:
+  # PlantDoc (https://github.com/pratikkayal/PlantDoc-Dataset, CC BY 4.0):
+  # real photos taken in the field / scraped from the web.
+  data_dir: data/plantdoc
+  outputs_dir: outputs/field
+  # {model class: [PlantDoc folder, ...]}; [] = no field images for that class.
+  mapping:
+    Tomato_Bacterial_spot: [Tomato leaf bacterial spot]
+    Tomato_Early_blight: [Tomato Early blight leaf]
+    Tomato_Late_blight: [Tomato leaf late blight]
+    Tomato_Leaf_Mold: [Tomato mold leaf]
+    Tomato_Septoria_leaf_spot: [Tomato Septoria leaf spot]
+    Tomato_Spider_mites: [Tomato two spotted spider mites leaf]
+    Tomato_Target_Spot: []
+    Tomato_Mosaic_virus: [Tomato leaf mosaic virus]
+    Tomato_YellowLeaf_Curl: [Tomato leaf yellow virus]
+    Tomato_healthy: [Tomato leaf]
+    Potato_Early_blight: [Potato leaf early blight]
+    Potato_Late_blight: [Potato leaf late blight]
+    Potato_healthy: []
+    Pepper_Bacterial_spot: [Bell_pepper leaf spot]
+    Pepper_healthy: [Bell_pepper leaf]
