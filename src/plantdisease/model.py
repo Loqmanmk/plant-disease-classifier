@@ -59,3 +59,9 @@ def unfreeze_top_layers(base: keras.Model, n_layers: int) -> None:
     for layer in base.layers:
         if isinstance(layer, layers.BatchNormalization):
             layer.trainable = False
+
+
+def split_base_head(model: keras.Model) -> tuple[keras.Model, list[layers.Layer]]:
+    """Return (EfficientNet base, layers applied after it) from a built model."""
+    base = next(layer for layer in model.layers if isinstance(layer, keras.Model))
+    return base, model.layers[model.layers.index(base) + 1 :]
