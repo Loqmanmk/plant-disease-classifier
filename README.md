@@ -30,3 +30,14 @@ python -m plantdisease.prepare_data
 ```
 
 The split is saved to `data/splits.csv` (seed fixed in `configs/config.yaml`).
+
+## Training
+
+```bash
+python -m plantdisease.train --smoke   # quick pipeline check (CPU is fine)
+python -m plantdisease.train           # full training (GPU recommended)
+```
+
+Stage 1 trains the head with the EfficientNetB2 base frozen; stage 2 fine-tunes
+the top layers (BatchNorm kept frozen) with a lower learning rate. Class weights
+are computed from the training split. Artifacts go to `models/` and `outputs/`.
